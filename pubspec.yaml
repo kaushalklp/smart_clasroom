@@ -1,0 +1,43 @@
+name: smart_classroom_assessment
+description: >
+  Smart Classroom Assessment — a Plickers-style app that scans ArUco-coded
+  answer cards via the device camera, decodes the answer from the card's
+  rotation, and gives teachers real-time analytics across classes/subjects.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- State management ---
+  provider: ^6.1.2
+
+  # --- Camera + Computer Vision ---
+  camera: ^0.11.0+2
+  opencv_dart: ^1.3.1          # local ArUco marker generation + detection
+
+  # --- File handling (roster upload, teacher docs, downloads) ---
+  file_picker: ^8.1.2          # pick CSV / XLSX / PDF / images
+  csv: ^6.0.0                  # parse/write CSV rosters
+  excel: ^4.0.6                # parse/write XLSX rosters
+  path_provider: ^2.1.4        # resolve device dirs for downloads/exports
+  share_plus: ^10.1.2          # "download"/export/share generated files & markers
+  permission_handler: ^11.3.1  # camera + storage runtime permissions
+
+  # --- Utilities ---
+  uuid: ^4.5.1
+  intl: ^0.19.0
+  fl_chart: ^0.69.0            # analytics charts on dashboards
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
